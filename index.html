@@ -80,6 +80,13 @@ h2{font-size:22px;font-weight:500;margin:34px 0 14px;letter-spacing:-.005em}
 .thanks{text-align:center;padding:30px 6px}
 .thanks b{display:block;font-size:22px;font-weight:600;margin-bottom:8px}
 .thanks p{color:var(--mut);font-size:16px}
+.sc{cursor:zoom-in}
+.sc:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.zm{position:fixed;inset:0;background:rgba(15,26,46,.88);display:none;align-items:center;justify-content:center;z-index:60;padding:16px;flex-direction:column;gap:12px}
+.zm.on{display:flex}
+.zm img{max-width:92vw;max-height:84vh;width:auto;height:auto;border-radius:18px;border:3px solid #0F1A2E;box-shadow:0 8px 40px rgba(0,0,0,.5);background:#0F1A2E}
+.zm p{color:#fff;font-weight:600;font-size:16px}
+.zm button{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 </style></head><body><div class="wrap">
 
 <div class="head">
@@ -273,4 +280,20 @@ window.REVIEWS_CONFIG = window.REVIEWS_CONFIG || { projectId: 'cycle-support-a6e
 </div>
 
 <div class="foot">Cycle Support by <a href="https://www.alexgrendi.com/?el=css" target="_blank" rel="noopener"><b>Alex Grendi</b></a></div>
-</div></body></html>
+</div><div class="zm" id="zm" role="dialog" aria-modal="true" aria-label="Screenshot"><button type="button" id="zm-x" aria-label="Close">&times;</button><img id="zm-img" alt=""><p id="zm-cap"></p></div>
+<script>
+(function(){
+  var z=document.getElementById('zm'),zi=document.getElementById('zm-img'),zc=document.getElementById('zm-cap');
+  function open(c){var im=c.querySelector('img'),t=c.querySelector('p');zi.src=im.src;zc.textContent=t?t.textContent:'';z.classList.add('on');document.body.style.overflow='hidden';}
+  function close(){z.classList.remove('on');document.body.style.overflow='';}
+  document.querySelectorAll('.sc').forEach(function(c){
+    c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('aria-label','Enlarge screenshot: '+(c.querySelector('p')||{textContent:''}).textContent);
+    c.addEventListener('click',function(){open(c)});
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c)}});
+  });
+  z.addEventListener('click',close);
+  document.getElementById('zm-x').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+</body></html>
