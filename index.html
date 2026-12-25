@@ -82,11 +82,20 @@ h2{font-size:22px;font-weight:500;margin:34px 0 14px;letter-spacing:-.005em}
 .thanks p{color:var(--mut);font-size:16px}
 .sc{cursor:zoom-in}
 .sc:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.zm{position:fixed;inset:0;background:#A9BCFF;display:none;align-items:center;justify-content:center;z-index:60;padding:16px;flex-direction:column;gap:12px}
+.zm{position:fixed;inset:0;background:#080E1A;display:none;align-items:center;justify-content:center;z-index:60;padding:16px;flex-direction:column;gap:12px}
 .zm.on{display:flex}
-.zm img{max-width:92vw;max-height:84vh;width:auto;height:auto;border-radius:18px;border:3px solid #0F1A2E;box-shadow:0 8px 30px rgba(15,26,46,.28);background:#0F1A2E}
-.zm p{color:#0F1A2E;font-weight:600;font-size:16px}
-.zm button{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(15,26,46,.12);color:#0F1A2E;font-size:26px;line-height:1;cursor:pointer}
+.zm img{max-width:92vw;max-height:84vh;width:auto;height:auto;border-radius:18px;border:3px solid #0F1A2E;box-shadow:0 8px 40px rgba(0,0,0,.6);background:#0F1A2E}
+.zm p{color:#fff;font-weight:600;font-size:16px}
+.zm button{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.zm img{touch-action:pan-y;user-select:none;-webkit-user-drag:none}
+.zm img.l{animation:zl .22s ease-out}.zm img.r{animation:zr .22s ease-out}
+@keyframes zl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes zr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
+.zd{display:flex;gap:8px}.zd i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3)}.zd i.on{background:#A9BCFF}
+.zm .zn{position:absolute;top:50%;margin-top:-21px;width:42px;height:42px;font-size:30px;padding-bottom:3px}
+.zm .zn.pv{left:8px;right:auto;top:50%}.zm .zn.nx{right:8px}
+.zm .zn[hidden]{display:none}
+@media (hover:none){.zm .zn{display:none}}
 </style></head><body><div class="wrap">
 
 <div class="head">
@@ -280,20 +289,41 @@ window.REVIEWS_CONFIG = window.REVIEWS_CONFIG || { projectId: 'cycle-support-a6e
 </div>
 
 <div class="foot">Cycle Support by <a href="https://www.alexgrendi.com/?el=css" target="_blank" rel="noopener"><b>Alex Grendi</b></a></div>
-</div><div class="zm" id="zm" role="dialog" aria-modal="true" aria-label="Screenshot"><button type="button" id="zm-x" aria-label="Close">&times;</button><img id="zm-img" alt=""><p id="zm-cap"></p></div>
+</div><div class="zm" id="zm" role="dialog" aria-modal="true" aria-label="Screenshots"><button type="button" id="zm-x" aria-label="Close">&times;</button><button type="button" class="zn pv" id="zm-p" aria-label="Previous screenshot">&lsaquo;</button><button type="button" class="zn nx" id="zm-n" aria-label="Next screenshot">&rsaquo;</button><img id="zm-img" alt=""><p id="zm-cap"></p><div class="zd" id="zm-d"></div></div>
 <script>
 (function(){
-  var z=document.getElementById('zm'),zi=document.getElementById('zm-img'),zc=document.getElementById('zm-cap');
-  function open(c){var im=c.querySelector('img'),t=c.querySelector('p');zi.src=im.src;zc.textContent=t?t.textContent:'';z.classList.add('on');document.body.style.overflow='hidden';}
+  var z=document.getElementById('zm'),zi=document.getElementById('zm-img'),zc=document.getElementById('zm-cap'),zd=document.getElementById('zm-d'),zp=document.getElementById('zm-p'),zn=document.getElementById('zm-n');
+  var cards=[].slice.call(document.querySelectorAll('.sc')),cur=0,i;
+  for(i=0;i<cards.length;i++)zd.appendChild(document.createElement('i'));
+  function show(n,dir){
+    if(n<0||n>=cards.length)return;cur=n;var c=cards[n],t=c.querySelector('p');
+    zi.src=c.querySelector('img').src;zc.textContent=t?t.textContent:'';
+    [].forEach.call(zd.children,function(d,k){d.className=k===n?'on':''});
+    zp.hidden=n===0;zn.hidden=n===cards.length-1;
+    if(dir){zi.className='';void zi.offsetWidth;zi.className=dir}
+  }
+  function open(n){show(n);z.classList.add('on');document.body.style.overflow='hidden';}
   function close(){z.classList.remove('on');document.body.style.overflow='';}
-  document.querySelectorAll('.sc').forEach(function(c){
+  cards.forEach(function(c,k){
     c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('aria-label','Enlarge screenshot: '+(c.querySelector('p')||{textContent:''}).textContent);
-    c.addEventListener('click',function(){open(c)});
-    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c)}});
+    c.addEventListener('click',function(){open(k)});
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(k)}});
   });
+  function next(){show(cur+1,'l')}function prev(){show(cur-1,'r')}
+  zp.addEventListener('click',function(e){e.stopPropagation();prev()});
+  zn.addEventListener('click',function(e){e.stopPropagation();next()});
   z.addEventListener('click',close);
-  document.getElementById('zm-x').addEventListener('click',close);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  document.getElementById('zm-x').addEventListener('click',function(e){e.stopPropagation();close()});
+  var sx=null,sy=null,moved=false;
+  z.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;moved=false},{passive:true});
+  z.addEventListener('touchend',function(e){
+    if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){moved=true;dx<0?next():prev();e.preventDefault()}
+  });
+  document.addEventListener('keydown',function(e){
+    if(!z.classList.contains('on'))return;
+    if(e.key==='Escape')close();else if(e.key==='ArrowRight')next();else if(e.key==='ArrowLeft')prev();
+  });
 })();
 </script>
 </body></html>
