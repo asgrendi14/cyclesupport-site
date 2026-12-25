@@ -146,7 +146,7 @@ h2{font-size:22px;font-weight:500;margin:34px 0 14px;letter-spacing:-.005em}
 </div></div>
 
 <script>
-window.REVIEWS_CONFIG = window.REVIEWS_CONFIG || { projectId: 'cycle-support-a6e09', apiKey: 'AIzaSyD1LZOBFyzhMYhKji48uT30yDr7hLnMaT8', minToShow: 5 };
+window.REVIEWS_CONFIG = window.REVIEWS_CONFIG || { projectId: 'cycle-support-a6e09', apiKey: 'AIzaSyD1LZOBFyzhMYhKji48uT30yDr7hLnMaT8', minToShow: 1 };
 (function () {
   'use strict';
   var C = window.REVIEWS_CONFIG;
@@ -217,7 +217,7 @@ window.REVIEWS_CONFIG = window.REVIEWS_CONFIG || { projectId: 'cycle-support-a6e
   function fmtDate(iso) { var d = new Date(iso); if (isNaN(d)) return ''; return (d.getMonth() + 1) + '/' + d.getDate() + '/' + String(d.getFullYear()).slice(-2); }
   function render(list) {
     var n = list.length; $('stat-first').lastChild.textContent = n + (n === 1 ? ' review' : ' reviews');
-    if (n < (C.minToShow || 5)) return;     // too few to look good: section stays hidden
+    if (n < (C.minToShow || 1)) return;     // too few to look good: section stays hidden
     var sum = 0, dist = [0, 0, 0, 0, 0], i;
     for (i = 0; i < n; i++) { sum += list[i].rating; dist[list[i].rating - 1]++; }
     var avg = (Math.round(sum / n * 10) / 10).toFixed(1);
